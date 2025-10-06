@@ -1,0 +1,38 @@
+name: Daily run of portfolio.py
+
+on:
+  # Runs every day at 08:00 UTC.
+  # (That’s 08:00 in London during winter, 09:00 during BST.)
+  schedule:
+    - cron: "0 8 * * *"
+  # Lets you press a button to test it now.
+  workflow_dispatch: {}
+
+jobs:
+  run-script:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      # If you later add 3rd-party packages, also add:
+      # - name: Install requirements
+      #   run: |
+      #     python -m pip install --upgrade pip
+      #     pip install -r requirements.txt
+
+      - name: Run portfolio.py and capture output
+        run: |
+          python portfolio.py | tee report.txt
+
+      - name: Save output as an artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-output
+          path: report.txt
