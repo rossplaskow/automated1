@@ -4,7 +4,7 @@ on:
   # Runs every day at 08:00 UTC.
   # (That’s 08:00 in London during winter, 09:00 during BST.)
   schedule:
-    - cron: "0 8 * * *"
+    - cron: "1 0 * * *"
   # Lets you press a button to test it now.
   workflow_dispatch: {}
 
